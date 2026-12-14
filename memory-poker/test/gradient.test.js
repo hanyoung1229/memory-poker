@@ -30,11 +30,13 @@ test('상대 원통은 대결 전까지 전부 비밀이며 자신의 숫자만 
  assert.equal(a.players[1].tubes,null);
  assert.equal(a.stage,'pick');
 });
-test('선공이 1개 원통을 제시하면 후공은 해당 번호만 확인한다',()=>{
+test('선공이 원통을 제시하면 후공은 대칭 색상만 확인한다',()=>{
  const x=setup(),first=x.room.turn,second=1-first;
  x.service.pick(x.room,x.room.players[first].token,0);
  const v=x.service.serialize(x.room,x.room.players[second].token);
- assert.deepEqual(v.firstPick,{player:first,index:0});
+ assert.deepEqual(v.firstPick,{player:first,shade:0});
+ assert.equal(v.players[first].used,null);
+ assert.equal(v.firstPick.index,undefined);
  assert.equal(v.players[first].tubes,null);
  assert.throws(()=>x.service.pick(x.room,x.room.players[first].token,1),/상대방/);
  x.service.pick(x.room,x.room.players[second].token,6);
@@ -43,6 +45,11 @@ test('선공이 1개 원통을 제시하면 후공은 해당 번호만 확인한
  assert.equal(x.room.players[second].points,1);
  assert.equal(x.room.result.blocks[first],0);
  assert.equal(x.room.result.blocks[second],6);
+ const revealed=x.service.serialize(x.room,x.room.players[second].token);
+ assert.equal(revealed.result.picks,undefined);
+ assert.equal(revealed.history[0].picks,undefined);
+ assert.equal(revealed.players[first].used,null);
+ assert.equal(revealed.players[second].used[6],true);
 });
 test('같은 숫자의 무승부는 점수가 없고 사용 원통은 재사용할 수 없다',()=>{
  const x=setup(),first=x.room.turn;
@@ -81,4 +88,15 @@ test('종료 후 방장만 재경기 준비로 복귀 가능',()=>{
  x.service.restart(x.room,x.a.token);
  assert.equal(x.room.stage,'lobby');
  assert.equal(x.room.players[0].points,0);
+});
+
+test('좌우 대칭 원통의 공개 정보가 동일하다',()=>{
+ for(let i=0;i<3;i++){
+  const x=setup(),first=x.room.turn,second=1-first;
+  x.service.pick(x.room,x.room.players[first].token,i);
+  const left=x.service.serialize(x.room,x.room.players[second].token).firstPick;
+  x.room.firstPick.index=6-i;
+  const right=x.service.serialize(x.room,x.room.players[second].token).firstPick;
+  assert.deepEqual(left,right);
+ }
 });

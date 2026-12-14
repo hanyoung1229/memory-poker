@@ -122,17 +122,22 @@ function game(){
  (phase==='result'||phase==='finished'?resultPanel():'')+
  '</section>'+historyPanel();
 }
+const SHADE_NAMES=['검정색','진회색','연회색','흰색'];
+function shadeLabel(index){
+ if(!Number.isInteger(index)||index<0||index>3)return '';
+ return '<span class="round-shade"><span aria-hidden="true" class="round-shade-dot" style="background:'+TINTS[index]+'"></span>'+SHADE_NAMES[index]+'</span>';
+}
 function resultPanel(){
  const r=state.result;if(!r)return '';
  const winner=r.winner===null?'동점 · 점수 없음':state.players[r.winner].name+' +1점';
  return '<div class="panel" style="margin:16px 0"><span class="kicker">REVEALED · ROUND '+r.round+'</span><h2>'+html(winner)+'</h2><div class="result">'+
- r.values.map((v,i)=>'<div><span class="muted">'+html(state.players[i].name)+'</span><div class="value">'+v+'</div><div class="muted">'+r.blocks[i]+'</div></div>').join('<div class="vs">VS</div>')+'</div>'+
+ r.values.map((v,i)=>'<div><span class="muted">'+html(state.players[i].name)+'</span><div>'+shadeLabel(r.shades?.[i])+'</div><div class="value">'+v+'</div><div class="muted">'+r.blocks[i]+'</div></div>').join('<div class="vs">VS</div>')+'</div>'+
  (state.stage==='result'?'<p class="muted">다음 판 자동 시작까지 '+Math.max(0,Math.ceil((state.endsAt-state.serverNow)/1000))+'초</p>':
  '<p class="status">최종 결과: '+(state.winner===null?'무승부':html(state.players[state.winner].name)+' 승리!')+'</p>'+
  (state.you===0?'<button class="btn primary" data-act="restart">새 게임 준비</button>':''))+'</div>';
 }
 function historyPanel(){
- return '<section class="panel"><span class="kicker">PREVIOUS ROUNDS</span><h2>지난 대결</h2><div class="list">'+(state.history.length?state.history.slice().reverse().map(r=>'<div>'+r.round+'라운드 · '+html(state.players[0].name)+' '+r.values[0]+' : '+r.values[1]+' '+html(state.players[1].name)+' · '+(r.winner===null?'동점':'승자 '+html(state.players[r.winner].name))+'</div>').join(''):'<p class="muted">아직 공개된 대결이 없습니다.</p>')+'</div></section>';
+ return '<section class="panel"><span class="kicker">PREVIOUS ROUNDS</span><h2>지난 대결</h2><div class="list">'+(state.history.length?state.history.slice().reverse().map(r=>'<div>'+r.round+'라운드 · '+html(state.players[0].name)+' '+shadeLabel(r.shades?.[0])+' '+r.values[0]+' : '+r.values[1]+' '+shadeLabel(r.shades?.[1])+' '+html(state.players[1].name)+' · '+(r.winner===null?'동점':'승자 '+html(state.players[r.winner].name))+'</div>').join(''):'<p class="muted">아직 공개된 대결이 없습니다.</p>')+'</div></section>';
 }
 function render(){if(!state)return;root.innerHTML=state.stage==='lobby'?lobby():state.stage==='prepare'?prepare():game();}
 async function action(name,target){

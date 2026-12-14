@@ -121,14 +121,16 @@ class GradientService {
  }
  serialize(room,access){
   const player=this.player(room,access),you=room.players.indexOf(player);
-  return {room:room.code,stage:room.stage,round:room.round,turn:room.turn,starter:room.starter,firstPick:room.firstPick?{player:room.firstPick.player,index:room.firstPick.index}:null,
+  // Only the symmetric color group is public; never expose the opponent's position.
+  const publicResult=r=>({round:r.round,first:r.first,values:[...r.values],blocks:[...r.blocks],winner:r.winner});
+  return {room:room.code,stage:room.stage,round:room.round,turn:room.turn,starter:room.starter,firstPick:room.firstPick?{player:room.firstPick.player,shade:Math.min(room.firstPick.index,6-room.firstPick.index)}:null,
     you,hostId:room.players[0]?.id,colors:CYLINDER_COLORS,
-    players:room.players.map((p,i)=>({id:p.id,name:p.name,ready:p.ready,prepared:p.prepared,points:p.points,used:[...p.used],
+    players:room.players.map((p,i)=>({id:p.id,name:p.name,ready:p.ready,prepared:p.prepared,points:p.points,used:i===you?[...p.used]:null,
       // 선택 전 타인의 블록 합과 구성은 서버에만 존재해야 합니다.
       tubes:i===you&&p.tubes?[...p.tubes]:null
     })),
-    history:room.history.map(r=>({...r,picks:[...r.picks],values:[...r.values],blocks:[...r.blocks]})),
-    result:room.result?{...room.result,picks:[...room.result.picks],values:[...room.result.values],blocks:[...room.result.blocks]}:null,
+    history:room.history.map(publicResult),
+    result:room.result?publicResult(room.result):null,
     winner:room.winner,endsAt:room.endsAt,serverNow:this.now()};
  }
 }

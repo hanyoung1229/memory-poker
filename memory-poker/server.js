@@ -7,6 +7,8 @@ const { IndianService } = require('./lib/indian');
 const { YutService } = require('./lib/yut');
 const { GradientService } = require('./lib/gradient');
 const { TwelveService } = require('./lib/twelve');
+const { PokerTables } = require('./lib/poker-tables');
+const pokerTables = new PokerTables();
 const { JumpRanking } = require('./lib/jump-ranking');
 
 const PORT = Number(process.env.PORT || 3000);
@@ -96,6 +98,16 @@ function serve(res, file) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   try {
+    const pokerMatch=url.pathname.match(/^\/api\/poker\/(holdem|seven)\/(create|join|[A-Z2-9]{6})(?:\/(state|move))?$/i);
+    if(pokerMatch){
+      const mode=pokerMatch[1].toLowerCase(), code=pokerMatch[2], action=pokerMatch[3];
+      if(req.method==='POST'&&code==='create'&&!action){const b=await readJson(req);return json(res,200,pokerTables.create(mode,b.name,b.solo));}
+      if(req.method==='POST'&&code==='join'&&!action){const b=await readJson(req);return json(res,200,pokerTables.join(b.room,b.name,mode));}
+      const room=pokerTables.find(code);
+      if(room.mode!==mode)throw Error('게임 종류가 다릅니다.');
+      if(req.method==='GET'&&action==='state')return json(res,200,pokerTables.state(room,getToken(req,url)));
+      if(req.method==='POST'&&action==='move'){const b=await readJson(req);return json(res,200,pokerTables.move(code,getToken(req,url,b),b.action,b.version));}
+    }
     if (url.pathname === '/health') return json(res, 200, { ok: true, version: APP_VERSION });
     if(req.method==='GET'&&url.pathname==='/api/jump/leader')return json(res,200,{leader:jumpRanking.get()});
     if(req.method==='POST'&&url.pathname==='/api/jump/leader'){
@@ -326,6 +338,8 @@ const server = http.createServer(async (req, res) => {
       }
     }
     if (req.method === 'GET') {
+      if (/^\/(holdem|seven)(?:\/r\/[A-Z2-9]{6}\/?|\/)?$/i.test(url.pathname)) return serve(res,path.join(publicDir,'poker-tables.html'));
+      if (url.pathname === '/poker-tables.js') return serve(res,path.join(publicDir,'poker-tables.js'));
       if (url.pathname === '/app.js') return serve(res, path.join(publicDir, 'app.js'));
       if (url.pathname === '/styles.css') return serve(res, path.join(publicDir, 'styles.css'));
       if (url.pathname === '/indian.js') return serve(res, path.join(publicDir, 'indian.js'));
@@ -356,6 +370,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 const sweep = setInterval(() => {
+  pokerTables.sweep();
   const cutoff = Date.now() - 6 * 60 * 60 * 1000;
   for (const [code, room] of service.rooms) {
     if (room.lastTouched < cutoff) {

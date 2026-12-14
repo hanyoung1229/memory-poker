@@ -47,6 +47,8 @@ test('선공이 원통을 제시하면 후공은 대칭 색상만 확인한다',
  assert.equal(x.room.result.blocks[second],6);
  const revealed=x.service.serialize(x.room,x.room.players[second].token);
  assert.equal(revealed.result.picks,undefined);
+ assert.deepEqual(revealed.result.shades,[0,0]);
+ assert.deepEqual(revealed.history[0].shades,[0,0]);
  assert.equal(revealed.history[0].picks,undefined);
  assert.equal(revealed.players[first].used,null);
  assert.equal(revealed.players[second].used[6],true);
@@ -98,5 +100,21 @@ test('좌우 대칭 원통의 공개 정보가 동일하다',()=>{
   x.room.firstPick.index=6-i;
   const right=x.service.serialize(x.room,x.room.players[second].token).firstPick;
   assert.deepEqual(left,right);
+ }
+});
+
+test('결과와 기록에 색상 그룹만 유지하며 실제 원통 위치를 숨긴다',()=>{
+ for(let i=0;i<7;i++){
+  const x=setup(),first=x.room.turn,second=1-first;
+  x.service.pick(x.room,x.room.players[first].token,i);
+  x.service.pick(x.room,x.room.players[second].token,3);
+  for(const p of x.room.players){
+   const s=x.service.serialize(x.room,p.token);
+   assert.equal(s.result.shades[first],Math.min(i,6-i));
+   assert.equal(s.result.shades[second],3);
+   assert.deepEqual(s.history[0].shades,s.result.shades);
+   assert.equal(s.result.picks,undefined);
+   assert.equal(s.history[0].picks,undefined);
+  }
  }
 });

@@ -17,3 +17,5 @@
 @keyframes gradient-pick-arrival{0%{opacity:0;transform:translateY(12px) scale(.98)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:560px){.opponent-pick-stage{grid-template-columns:minmax(0,1fr) 100px;padding:13px;gap:10px}.opponent-pick-copy h3{font-size:17px}.opponent-pick-copy p{font-size:11px}.opponent-picked-cylinder{min-width:82px;padding:9px 5px}.opponent-picked-cylinder .cup{height:122px;width:67px}.opponent-picked-cylinder .hidden{font-size:33px}.pick-confirm-strip{padding:10px}.pick-confirm-strip .btn{min-height:38px}}
 @media(prefers-reduced-motion:reduce){.opponent-pick-stage{animation:none}}
+
+.round-shade{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:.85em;color:#e7e7eb;vertical-align:middle}.round-shade-dot{display:inline-block;width:14px;height:14px;border:1px solid #c2c5cb;border-radius:4px;flex:none;box-shadow:inset 0 1px 2px #fff3}.result .round-shade{margin:5px 0}

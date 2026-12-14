@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1c2a"><title>GAME CLUB | 게임 선택</title>
-<meta name="description" content="기억포커, 인디언포커, 전략 윷놀이, 그라데이션 7, 십이장기, 갈림길 점프를 즐기는 게임 클럽">
+<meta name="description" content="기억포커, 인디언포커, 전략 윷놀이, 그라데이션 7, 십이장기, 갈림길 점프, 홀덤, 세븐포커를 즐기는 게임 클럽">
 <style>
 :root{color-scheme:dark;--bg:#0b1b27;--text:#eef6f6;--muted:#b4c5ca;--gold:#e8cb8d}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:'Noto Sans KR',system-ui,sans-serif;color:var(--text);background:radial-gradient(circle at 5% 0%,#24513c95 0,transparent 40%),radial-gradient(circle at 90% 0%,#224e8499 0,transparent 48%),#0a1a28}
@@ -53,10 +53,11 @@ h2{font-size:30px;margin:17px 0 8px;letter-spacing:-.05em}
 .indian .go{background:#8ad7f6;color:#102942}.go:hover{filter:brightness(1.13);transform:translateY(-1px)}
 .footer{text-align:center;color:#a7bcc5;font-size:12px;margin:38px 0}
 @media(max-width:1020px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){.center{margin:40px 0 30px}.games{grid-template-columns:1fr}.game{min-height:380px;padding:24px}.card-art{height:135px}.play-card{height:116px;width:82px;font-size:43px}}
+.holdem{background:radial-gradient(circle at 80% 5%,#9b7938,#46391e 60%,#29251b);border-color:#b99855}.seven{background:radial-gradient(circle at 80% 5%,#8d5688,#452b50 60%,#281d36);border-color:#ad79ad}.holdem .play-card:first-child,.seven .play-card:first-child{transform:rotate(-11deg)}.holdem .play-card:last-child,.seven .play-card:last-child{transform:rotate(10deg);color:#b92e46}.seven .go{background:#e6a9d4;color:#33213d}
 </style></head>
 <body><main class="shell"><header class="brand"><span class="emblem">♠</span> GAME CLUB <span style="font-size:10px;color:#c5d0be;margin-left:auto">v__GAME_CLUB_VERSION__</span></header>
 <section class="center"><div class="kicker">CHOOSE YOUR TABLE</div><h1>오늘은 어떤 <em>승부</em>를?</h1>
-<p>초록 기억포커, 파란 인디언포커, 하얀 전략 윷놀이, 실버 그라데이션 7,<br>브라운 십이장기와 새로운 그린 테이블 점프 게임까지 여섯 가지를 즐겨 보세요.</p></section>
+<p>초록 기억포커, 파란 인디언포커, 하얀 전략 윷놀이, 실버 그라데이션 7,<br>브라운 십이장기, 그린 테이블 점프, 골드 홀덤과 퍼플 세븐포커까지 여덟 가지를 즐겨 보세요.</p></section>
 <section class="games" aria-label="게임 선택">
 <article class="game memory"><div><span class="number">01 / MEMORY TABLE</span><div class="card-art"><div class="play-card">A♠</div><div class="play-card">K♥</div></div>
 <span class="tag">2~16인 · 기억력 · 전략</span><h2>기억포커</h2><p class="desc">16장의 위치를 외우고 공용 카드 3장으로 최고의 포커 족보를 완성하세요. 승리 +1점, BEST 추가 +2점!</p></div>
@@ -80,4 +81,6 @@ h2{font-size:30px;margin:17px 0 8px;letter-spacing:-.05em}
 <span class="tag">혼자 · 반응속도 · 45초 도전</span><h2>갈림길 점프</h2>
 <p class="desc">두 갈래 길에서 발판 방향을 빠르게 찾아 점프하세요! 4칸 미리보기, 연속 방향 확률 변화. 정답마다 1점, 45초 동안 최고점을 노려 보세요.</p></div>
 <a class="go" href="/jump">그린 테이블 입장 <span aria-hidden="true">→</span></a></article>
+<article class="game holdem"><div><span class="number">07 / GOLD TABLE</span><div class="card-art"><div class="play-card">A♠</div><div class="play-card">A♥</div></div><span class="tag">컴퓨터 · 1대1 온라인 · 가상 칩</span><h2>텍사스 홀덤</h2><p class="desc">개인 카드 2장과 공용 카드 5장으로 승부! 체크, 콜, 레이즈로 간단하게 즐겨 보세요.</p></div><a class="go" href="/holdem">골드 테이블 입장 <span aria-hidden="true">→</span></a></article>
+<article class="game seven"><div><span class="number">08 / PURPLE TABLE</span><div class="card-art"><div class="play-card">7♣</div><div class="play-card">7♦</div></div><span class="tag">컴퓨터 · 1대1 온라인 · 가상 칩</span><h2>세븐포커</h2><p class="desc">공개 카드와 비공개 카드 7장 중 최고의 5장을 완성하세요. 세븐 카드 스터드 간편 규칙.</p></div><a class="go" href="/seven">퍼플 테이블 입장 <span aria-hidden="true">→</span></a></article>
 </section><p class="footer">친구들과 즐기는 무료 게임 · 실제 금전 베팅 없음</p></main></body></html>

@@ -90,19 +90,19 @@ function prepare(){
  '<p class="muted">남은 블록 '+counts.map((n,i)=>i+'×'+(2-n)).join(' · ')+'</p>'+
  '<button class="btn primary" data-act="submit" '+(!valid?'disabled':'')+'>배치 확정</button></div></div>')+'</section>';
 }
-// 선택된 상대 원통의 색상·모양과 고정 위치만 보여주며 숫자는 절대 공개하지 않습니다.
+// 선택된 상대 원통의 색상·모양만 보여주며 위치와 숫자는 공개하지 않습니다.
 function opponentCylinderPreview(first){
- const index=first.index,other=first.player!==state.you;
+ const index=first.shade,other=first.player!==state.you;
  const person=state.players[first.player],shade=TINTS[index];
- return '<div class="opponent-pick-stage" role="status" aria-label="'+(other?'상대방':'나')+'의 '+(index+1)+'번 원통 제시">'+
+ return '<div class="opponent-pick-stage" role="status" aria-label="'+(other?'상대방':'나')+'의 원통 제시">'+
  '<div class="opponent-pick-copy"><span class="kicker">'+(other?'OPPONENT SELECTED':'YOUR PICK LOCKED')+'</span>'+
  '<h3>'+html(person.name)+'님의 선택</h3>'+
- '<p><strong>'+(index+1)+'번 원통</strong>을 제시했습니다.'+
+ '<p><strong>원통</strong>을 제시했습니다.'+
  (other?' 상대 원통의 색상과 모양은 확인할 수 있지만, 안에 있는 숫자는 아직 공개되지 않습니다.':' 상대방이 원통을 고르는 동안 기다려 주세요.')+'</p>'+
  '<span class="badge gold">숫자 비공개 · 승부 후 공개</span></div>'+
  '<div class="opponent-pick-visual"><div class="opponent-picked-cylinder '+(index>=2&&index<=4?'light':'')+'">'+
  '<div class="cup" style="--cup:'+shade+'"><span class="hidden" aria-label="비공개 숫자">?</span></div>'+
- '<span class="opponent-picked-number">'+(index+1)+'번 원통</span></div></div>'+
+ '</div></div>'+
  '</div>';
 }
 function game(){
@@ -116,7 +116,7 @@ function game(){
  (first&&phase==='pick'?opponentCylinderPreview(first):'')+
  cups(myCups,canPick,me.used,true)+
  (phase==='pick'?(canPick?'<div class="pick-confirm-strip">'+
- '<p class="selected-summary">'+(pendingCup===null?'제시할 원통을 하나 선택하세요.':(pendingCup+1)+'번 원통을 제시할까요?')+'</p>'+
+ '<p class="selected-summary">'+(pendingCup===null?'제시할 원통을 하나 선택하세요.':'선택한 원통을 제시할까요?')+'</p>'+
  '<button class="btn primary" data-act="confirmPick" '+(pendingCup===null?'disabled':'')+'>원통 확정</button></div>':
  '<p class="muted">상대의 선택을 기다리고 있습니다.</p>'):'')+
  (phase==='result'||phase==='finished'?resultPanel():'')+
@@ -126,7 +126,7 @@ function resultPanel(){
  const r=state.result;if(!r)return '';
  const winner=r.winner===null?'동점 · 점수 없음':state.players[r.winner].name+' +1점';
  return '<div class="panel" style="margin:16px 0"><span class="kicker">REVEALED · ROUND '+r.round+'</span><h2>'+html(winner)+'</h2><div class="result">'+
- r.values.map((v,i)=>'<div><span class="muted">'+html(state.players[i].name)+' · '+(r.picks[i]+1)+'번 원통</span><div class="value">'+v+'</div><div class="muted">'+r.blocks[i]+'</div></div>').join('<div class="vs">VS</div>')+'</div>'+
+ r.values.map((v,i)=>'<div><span class="muted">'+html(state.players[i].name)+'</span><div class="value">'+v+'</div><div class="muted">'+r.blocks[i]+'</div></div>').join('<div class="vs">VS</div>')+'</div>'+
  (state.stage==='result'?'<p class="muted">다음 판 자동 시작까지 '+Math.max(0,Math.ceil((state.endsAt-state.serverNow)/1000))+'초</p>':
  '<p class="status">최종 결과: '+(state.winner===null?'무승부':html(state.players[state.winner].name)+' 승리!')+'</p>'+
  (state.you===0?'<button class="btn primary" data-act="restart">새 게임 준비</button>':''))+'</div>';
